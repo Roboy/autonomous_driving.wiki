@@ -146,5 +146,19 @@ xyz: [0.60065, 1.69362, 2.65144]
 
 rpy: [ 2.45415, -1.23914, -0.95749]
 
-### 5 How to update TF? 
-**WIP**
+### 5 Publish tf messages
+Finally, to publish tf messages in ROS you can run the static_transform_publisher from the tf package. It has the following form:
+`
+# Template for ROS call
+rosrun tf static_transform_publisher X Y Z YAW PITCH ROLL LIDAR_FRAMENAME CAMERA_FRAMENAME UPDATE_FREQUENCY
+`
+As the transform is static, we choose a low update frequency of 1000 ms:
+
+
+You can take a look in rviz now and visualize the tf frames and check of their relative position and translation looks plausible.
+
+
+
+Once you are sure that you did the calibration right you can add the following line to your roslaunch file:
+
+<node pkg="tf" type="static_transform_publisher" name="calibration_broadcaster" args="X Y Z YAW PITCH ROLL LIDAR_FRAMENAME CAMERA_FRAMENAME UPDATE_FREQUENCY" />
