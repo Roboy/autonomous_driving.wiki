@@ -1,11 +1,11 @@
 # Overview
 
-The extrinsic calibration is needed to get the relative translation and rotation between camera and lidar. This enables us to overlay information gathered by the camera (curbs etc.) on the map that is provided by lidar slam. The calibration is done with the implemention of this paper. It is a 4-step process.
+The extrinsic calibration is needed to get the relative translation and rotation between camera and lidar. This enables us to overlay information gathered by the camera (curbs etc.) on the map that is provided by lidar slam. The calibration is done with the implemention of this paper. It is a 5-step process.
 
-1. radlocc_collect (ROS): This is a rosnode of a package that allows to record sample shots (camera + lidar data) that are used for calibration.
-2. RADOCC (MATLAB, [official documentation](http://www-personal.acfr.usyd.edu.au/akas9185/AutoCalib/AutoCamDoc/index.html)): Gives us the camera intrinsic parameters out of the recorded samples. The camera intrinsics are needed for getting the extrinsics in step 3
-3. RADLOCC (MATLAB, [official documentation](http://www-personal.acfr.usyd.edu.au/akas9185/AutoCalib/AutoLaserCamDoc/index.html)): Calculates extrinsics. It's a little difficult to use that tool. More in detail below.
-4. radlocc_convert (ROS): This converts the MATLAB results to a format usable in ROS
+1. [radlocc_collect](https://github.com/bernardomig/radlocc_calibration) (ROS): This is a rosnode of a package that allows to record sample shots (camera + lidar data) that are used for calibration.
+2. [RADOCC](https://github.com/SubMishMar/RADOCCToolbox) (MATLAB, [official documentation](http://www-personal.acfr.usyd.edu.au/akas9185/AutoCalib/AutoCamDoc/index.html)): Gives us the camera intrinsic parameters out of the recorded samples. The camera intrinsics are needed for getting the extrinsics in step 3
+3. [RADLOCC](https://github.com/bernardomig/radlocc_calibration) (MATLAB, [official documentation](http://www-personal.acfr.usyd.edu.au/akas9185/AutoCalib/AutoLaserCamDoc/index.html)): Calculates extrinsics. It's a little difficult to use that tool. More in detail below.
+4. [radlocc_convert](https://github.com/bernardomig/radlocc_calibration) (ROS): This converts the MATLAB results to a format usable in ROS
 5. static_transform_publisher (ROS): Output the results of the calibration as tf messages.
 
 
@@ -18,8 +18,7 @@ The following zip file contains a dataset of pictures that were recorded at Robo
 (TODO: upload and link example dataset as soon as we know which fileserver to use)
 
 ## Comment for recording datasets for calibration
-Some notes about environment if sample recording
-The recording of the samples should be done in an open space that allows to move around a lot with the board (to the sides and different distances to camera). Ground floor at Roboy is a good idea.
+The recording of the samples should be done in an open space that allows to move around a lot with the board (to the sides and different distances to camera). For all the Roboyans: ground floor at Roboy is a good idea.
 
 To create a variety of board positions do a combination things:
 
@@ -29,7 +28,7 @@ To create a variety of board positions do a combination things:
 4. Rotate board up and down
 5. Always make sure that all squares are visible (also don't occlude squares with your fingers)
 
-As written in the paper the calibration error converges after 20 samples. I would recommend to take around 25-30 sample shots in step 1 because some of the samples might not be detected by RADLOCC.
+As written in the [paper]() the calibration error converges after 20 samples. I would recommend to take around 25-30 sample shots in step 1 because some of the samples might not be detected by RADLOCC.
 
 IMPORTANT: record in the same camera resolution that you will use later
 
@@ -50,33 +49,33 @@ IMPORTANT: record in the same camera resolution that you will use later
 
 #### Process description
 If you have 2 people:
-1. Read "Some notes about environment if sample recording" first
+1. Read **"Some notes about environment if sample recording"** first
 2. Setup lidar and camera
-3. Run camera nodes: "roslaunch realsense2_camera rs_camera.launch" (change .launch file if you want to change resolution or FPS, always choose same resolution as you will use later)
-4. Run lidar nodes: "roslaunch sick_scan sick_lms_1xx.launch -use-binary-protocol"
-5. Verify that both data streams are correct: "rostopic echo /scan" and "rostopic echo /camera/color/image_raw" → if your terminal is full of numbers you are correct
-6. Create directory for your samples: "mkdir sample_dir"
-7. Start radlocc_collect: "rosrun radlocc_calibration radlocc_collect laserscan:=/scan image:=/camera/color/image_raw _output_dir:=sample_dir" 
+3. Run camera nodes: _**"roslaunch realsense2_camera rs_camera.launch"**_ (change .launch file if you want to change resolution or FPS, always choose same resolution as you will use later)
+4. Run lidar nodes: _**"roslaunch sick_scan sick_lms_1xx.launch -use-binary-protocol"**_
+5. Verify that both data streams are correct: _**"rostopic echo /scan"**_ and _**"rostopic echo /camera/color/image_raw" **_→ if your terminal is full of numbers you are correct
+6. Create directory for your samples: _**"mkdir sample_dir"**_
+7. Start radlocc_collect: _**"rosrun radlocc_calibration radlocc_collect laserscan:=/scan image:=/camera/color/image_raw _output_dir:=sample_dir" **_
 8. Follow the information in terminal. Press enter for every sample. If you have enough samples type "q" and enter.
 Person A moves to different positions with board in hand 
 Person B presses enter for every shot (25-30 shots recommended)
 9. Everything you need for RADOCC and RADLOCC is stored in sample_dir
 
 If you are alone:
-1. Read "Some notes about environment if sample recording" first
+1. Read **"Some notes about environment if sample recording"** first
 2. Setup lidar and camera
-3. Run camera nodes: "roslaunch realsense2_camera rs_camera.launch" (change .launch file if you want to change resolution or FPS, always choose same resolution as you will use later)
-4. Run lidar nodes: "roslaunch sick_scan sick_lms_1xx.launch -use-binary-protocol"
-5. Verify that both data streams are correct: "rostopic echo /scan" and "rostopic echo /camera/color/image_raw" → if your terminal is full of numbers you are correct
-6. Open rviz: Panels > Displays, Add > By topic: /camera/color/image_raw → This shows you the camera stream
-7. Start recording a rosbag: "rosbag record /scan /camera/color/image_raw -O samples.bag" (make sure to have enough space on your system (2-3 GB))
-8. Move around with the board in hand. Record different positions and rotations while constantly checking in rviz if the board is fully in the picture. Stand still for a second whenever you would like to take a shot (25-30 shots recommended).
-9. Stop recording rosbag: Ctrl+C in terminal window
-10. Start radlocc_collect: "rosrun radlocc_calibration radlocc_collect laserscan:=/scan image:=/camera/color/image_raw _output_dir:=sample_dir"
-11. Replay rosbag: "rosbag play samples.bag"
-12. In radlocc_collect: press enter whenever you are standing still. Type "q" and enter once you're done
+3. Run camera nodes: _**"roslaunch realsense2_camera rs_camera.launch"**_ (change .launch file if you want to change resolution or FPS, always choose same resolution as you will use later)
+4. Run lidar nodes: _**"roslaunch sick_scan sick_lms_1xx.launch -use-binary-protocol"**_
+5. Verify that both data streams are correct: _**"rostopic echo /scan"**_ and _**"rostopic echo /camera/color/image_raw"**_ → if your terminal is full of numbers you are correct
+6. Open **rviz**: Panels > Displays, Add > By topic: /camera/color/image_raw → This shows you the camera stream
+7. Start recording a rosbag: _**"rosbag record /scan /camera/color/image_raw -O samples.bag" **_(make sure to have enough space on your system (2-3 GB))
+8. Move around with the board in hand. Record different positions and rotations while constantly checking in **rviz** if the board is fully in the picture. **Stand still** for a second whenever you would like to take a shot (25-30 shots recommended).
+9. Stop recording rosbag: **Ctrl+C** in terminal window
+10. Start radlocc_collect: _**"rosrun radlocc_calibration radlocc_collect laserscan:=/scan image:=/camera/color/image_raw _output_dir:=sample_dir"**_
+11. Replay rosbag: _**"rosbag play samples.bag"**_
+12. In **radlocc_collect**: press enter whenever you are standing still. Type "q" and enter once you're done
 13. Everything you need for RADOCC and RADLOCC is stored in sample_dir
-14. remove Rosbag: "rm samples.bag" (you don't want it to take up so much space on your system)
+14. remove Rosbag: _**"rm samples.bag"**_ (you don't want it to take up so much space on your system)
 
 After you are finished transfer "sample_dir" to whatever system your MATLAB is on.
 
@@ -90,16 +89,17 @@ After you are finished transfer "sample_dir" to whatever system your MATLAB is o
 Official documentation here, but since I am a MATLAB noob myself, I decided to make a step-by-step tutorial for dummies to save other people some time:
 
 1. Make sure you know a little bit about MATLAB or have somebody helping you that does. Trust me: otherwise it can be frustrating;)
-2. Copy the "sample_dir" into the RADOCC directory  (here called "RADOCC_dir")
-3. On matlab terminal, navigate to "sample_dir": "cd RADOCC_dir/sample_dir"
-4. Type "calib" and enter. A GUI opens.
-5. On GUI, press "Read images" and follow instructions in terminal. If no images were found check if you're in "sample_dir" (Can use "pwd" to check)
-6. On GUI, press "Extract Grid corners". It might happen that it fails to read some images. If you want to keep calibration error small, make sure that at least 20 images are detected correctly. (Remember that our calibration board has 108x108mm)
-7. (Optional) Press "Show Extrinsics" or "Reproject on Image" to check the plausibility of results
-8. On Gui, press "Calibration". This saves calibration results in workspace
-9. Type save("Calib_Results.mat"). This saves all variables of the work space in one file. Make sure to spell it out correctly because the string is hard-coded in RADLOCC (step 3).
-10. Move file "Calib_Results.mat" to the RADLOCC directory (watchout: that's the other directory) (here called RADLOCC_dir)
-If something goes wrong in MATLAB and you need to redo it, always type "clear" first. This clears the MATLAB Workspace and can be helpful.
+2. **Copy** the "sample_dir" into the RADOCC directory  (here called "RADOCC_dir")
+3. On matlab terminal, navigate to "sample_dir": _**"cd RADOCC_dir/sample_dir"**_
+4. Type _**"calib"**_ and enter. A GUI opens.
+5. On GUI, press **"Read images"** and follow instructions in terminal. If no images were found check if you're in "sample_dir" (Can use "pwd" to check)
+6. On GUI, press **"Extract Grid corners"** and follow instructions on console. It might happen that it fails to read some images. If you want to keep calibration error small, make sure that at least 20 images are detected correctly. (Remember that our calibration board has 108x108mm)
+7. On Gui, press **"Calibration"**. This saves calibration results in workspace
+8. (Optional) Press **"Show Extrinsics"** to check the plausibility of results
+9. Type _**save("Calib_Results.mat")**_. This saves all variables of the work space in one file. Make sure to spell it out correctly because the string is hard-coded in RADLOCC (step 3).
+10. **Move** file **"Calib_Results.mat"** to the RADLOCC directory (watchout: that's the other directory) (here called RADLOCC_dir)
+
+If something goes wrong in MATLAB and you need to redo it, always type **"clear"** first. This clears the MATLAB Workspace variable and can be helpful.
 
 ### 3. Camera-Lidar Extrinsics (RADLOCC)
 #### What you need
@@ -111,28 +111,28 @@ patience;)
 Official documentation here, but since I am a MATLAB noob myself, I decided to make a step-by-step tutorial for dummies to save other people some time:
 
 1. Make sure you know a little bit about MATLAB or have somebody helping you that does. Trust me: otherwise it can be frustrating;)
-2. Copy the "sample_dir" into the RADLOCC directory  (here called "RADLOCC_dir")
-3. Make sure you copied "Calib_Results.mat" into  "RADLOCC_dir" (see RADOCC tutorial)
-3. On Matlab folder browser, right-click "RADLOCC_dir" and "Add to Path: Selected folders and subfolders"
-4. On matlab terminal, navigate to "RADLOCC_dir": "cd RADLOCC_dir"
-Type "RADLOCC" and enter. A GUI opens.
-5. On GUI, press "Read Data" and follow instructions. If it says "File does not exist", make sure that you spelled it out correctly and the files are in the MATLAB path.
-6. On GUI, press "Auto select". (Now it gets a little tricky. I will now describe how I personally reached good results. Can differ according to your recorded samples)
-7. Enter default values first
-8. When it says "Please validate the selected board lines in the following scans" change the number of the selection if necessary.
-9. Answer "y" to "Would you like to manually select the failed scans?" and choose select appropriate regions in opened window.
-10. Inspect the figure of the board positions. If they don't look plausible something went wrong.
-11. Number of planes selected is printed on console. For the calibration error to converge the number should be 20. If you are far of you should consider recording new samples with radlocc_collect.
-12. On GUI, press "Calibrate". 
-13. On GUI, press "Laser onto Image" and inspect a few image numbers if they look plausible.
-14. Type save("LaserCalibResults.mat"). This saves all variables of the work space in one file.  Make sure to spell it out correctly because the string is hard-coded in radlocc_convert (step 4).
-15. Move "LaserCalibResults.mat" to your ROS system.
+2. **Copy** the "sample_dir" into the RADLOCC directory  (here called "RADLOCC_dir")
+3. Make sure you copied **"Calib_Results.mat"** into  "RADLOCC_dir" (see RADOCC tutorial)
+3. On Matlab folder browser, right-click "RADLOCC_dir" and **"Add to Path: Selected folders and subfolders"**
+4. On matlab terminal, navigate to "RADLOCC_dir": _**"cd RADLOCC_dir"**_
+5. Type **"RADLOCC"** and enter. A GUI opens.
+6. On GUI, press **"Read Data"** and follow instructions. If it says "File does not exist", make sure that you spelled it out correctly and the files are in the MATLAB path.
+7. On GUI, press **"Auto select"**. (Now it gets a little tricky. I will now describe how I personally reached good results. Can differ according to your recorded samples)
+8. Enter **default values** first
+9. When it says **"Please validate the selected board lines in the following scans"** change the number of the selection if necessary.
+10. Answer **"y"** to **"Would you like to manually select the failed scans?"** and choose select appropriate regions in opened window.
+11. Inspect the figure of the board positions. If they don't look plausible something went wrong.
+12. Number of planes selected is printed on console. For the calibration error to converge the number should be **20**. If you are far off you should consider recording new samples with radlocc_collect.
+13. On GUI, press **"Calibrate"**. 
+14. On GUI, press **"Laser onto Image"** and inspect a few image numbers if they look plausible.
+15. Type_** save("LaserCalibResults.mat")**_. This saves all variables of the work space in one file.  Make sure to spell it out correctly because the string is hard-coded in radlocc_convert (step 4).
+16. **Move** **"LaserCalibResults.mat"** to your ROS system.
 
 If something goes wrong in MATLAB and you need to redo it, always type "clear" first. This clears the MATLAB Workspace and can be helpful.
 
 Example of Laser onto image (i don't know what the big ellipses should mean, probably a bug):
 
-**insert pictures**
+**(TODO) insert pictures once we have file server**
 
 
 ### 4. Convert calibration results to ROS format (radlocc_convert)
@@ -141,8 +141,9 @@ Example of Laser onto image (i don't know what the big ellipses should mean, pro
 * "LaserCalibResults.mat" from 3
 
 #### Process description
-1. "rosrun radlocc_calibration radlocc_convert --format yaml FOLDER_CONTAINING_LASER_CALIB"
-2. find translation (xyz) and rotation (rpy) on terminal output (Note that if your try it with the same dataset the results might vary slightly depending on the manual selection of the failed scans)
+1. **Move "LaserCalibResults.mat"** from step 3 to your ROS system
+2. _**"rosrun radlocc_calibration radlocc_convert --format yaml FOLDER_CONTAINING_LASER_CALIB"**_
+3. find translation (xyz) and rotation (rpy) on terminal output (Note that if your try it with the same dataset the results might vary slightly depending on the manual selection of the failed scans)
 
 xyz: [0.60065, 1.69362, 2.65144]
 
