@@ -3,9 +3,10 @@
 The extrinsic calibration is needed to get the relative translation and rotation between camera and lidar. This enables us to overlay information gathered by the camera (curbs etc.) on the map that is provided by lidar slam. The calibration is done with the implemention of this paper. It is a 4-step process.
 
 1. radlocc_collect (ROS): This is a rosnode of a package that allows to record sample shots (camera + lidar data) that are used for calibration.
-2. RADOCC (MATLAB, documentation here): Gives us the camera intrinsic parameters out of the recorded samples. The camera intrinsics are needed for getting the extrinsics in step 3
-3. RADLOCC (MATLAB, documentation here): Calculates extrinsics. It's a little difficult to use that tool. More in detail below.
+2. RADOCC (MATLAB, [official documentation](http://www-personal.acfr.usyd.edu.au/akas9185/AutoCalib/AutoCamDoc/index.html)): Gives us the camera intrinsic parameters out of the recorded samples. The camera intrinsics are needed for getting the extrinsics in step 3
+3. RADLOCC (MATLAB, [official documentation](http://www-personal.acfr.usyd.edu.au/akas9185/AutoCalib/AutoLaserCamDoc/index.html)): Calculates extrinsics. It's a little difficult to use that tool. More in detail below.
 4. radlocc_convert (ROS): This converts the MATLAB results to a format usable in ROS
+5. static_transform_publisher (ROS): Output the results of the calibration as tf messages.
 
 
 # Tutorial
@@ -14,6 +15,7 @@ The extrinsic calibration is needed to get the relative translation and rotation
 The following zip file contains a dataset of pictures that were recorded at Roboy and that were used in the creation of this tutorial.
 
 **roboy_calibration_example_dataset.zip**
+(TODO: upload and link example dataset as soon as we know which fileserver to use)
 
 ## Comment for recording datasets for calibration
 Some notes about environment if sample recording
