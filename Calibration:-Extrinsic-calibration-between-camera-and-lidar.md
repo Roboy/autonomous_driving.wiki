@@ -12,10 +12,7 @@ The extrinsic calibration is needed to get the relative translation and rotation
 # Tutorial
 ## Example dataset
 
-The following zip file contains a dataset of pictures that were recorded at Roboy and that were used in the creation of this tutorial.
-
-**roboy_calibration_example_dataset.zip**
-(TODO: upload and link example dataset as soon as we know which fileserver to use)
+The following [zip file](https://github.com/Roboy/autonomous_driving/raw/wiki-material/wiki-material/calibration/roboy_calibration_example_dataset.zip) contains a dataset of pictures that were recorded at Roboy and that were used in the creation of this tutorial.
 
 ## Comment for recording datasets for calibration
 The recording of the samples should be done in an open space that allows to move around a lot with the board (to the sides and different distances to camera). For all the Roboyans: ground floor at Roboy is a good idea.
