@@ -30,6 +30,13 @@ As written in the [paper]() the calibration error converges after 20 samples. I 
 IMPORTANT: record in the same camera resolution that you will use later
 
 
+
+Bad example | Good example 
+--- | ---
+<img src= "https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/calibration/recording_badexample_photo.png" width="400"> | <img src= "https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/calibration/recording_goodexample_photo.png" width="400">
+The background has a lot of surfaces similar to a board (e.g. TV) that are also close to the board, so the Auto Select in RADLOCC mistakens them for the checker board. | Here we have a lot of open space and the board is clearly identifiable. Auto Select should be able to identify the board in most of the pictures and if you manually select the failes scans this should easily be possible.
+<img src= "https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/calibration/recording_badexample_plot.png" width="400"> | <img src= "https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/calibration/recording_goodexample_plot.png" width="400">
+MATLAB plot of board positions across all samples (RADLOCC): As you can see the environment only allowed to have samples in a tight area with samples having not a lot of variation.  | As you can see the samples are spread to a bigger area. The increased variation can then lead to more accurate results.
 ## Calibration process
 ### 1. Sample collection (radlocc_collect)
 #### What you need
