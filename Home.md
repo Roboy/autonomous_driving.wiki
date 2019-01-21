@@ -8,4 +8,4 @@ For more information about the Roboy project visit https://roboy.org/
 * [Calibration: Extrinsic calibration between camera and lidar](https://github.com/Roboy/autonomous_driving/wiki/Calibration:-Extrinsic-calibration-between-camera-and-lidar)
 
 
-<center> ![Roboy Logo](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/test.png) </center>
+![Roboy Logo](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/test.png)
