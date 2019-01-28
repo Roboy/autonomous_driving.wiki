@@ -67,9 +67,9 @@ If you have 2 people:
 2. Setup lidar and camera
 3. Run camera nodes: _**"roslaunch realsense2_camera rs_camera.launch"**_ (change .launch file if you want to change resolution or FPS, always choose same resolution as you will use later)
 4. Run lidar nodes: _**"roslaunch sick_scan sick_lms_1xx.launch -use-binary-protocol"**_
-5. Verify that both data streams are correct: _**"rostopic echo /scan"**_ and _**"rostopic echo /camera/color/image_raw" **_→ if your terminal is full of numbers you are correct
+5. Verify that both data streams are correct: _**"rostopic echo /scan"**_ and _**"rostopic echo /camera/color/image_raw"**_ → if your terminal is full of numbers you are correct
 6. Create directory for your samples: _**"mkdir sample_dir"**_
-7. Start radlocc_collect: _**"rosrun radlocc_calibration radlocc_collect laserscan:=/scan image:=/camera/color/image_raw _output_dir:=sample_dir" **_
+7. Start radlocc_collect: _**"rosrun radlocc_calibration radlocc_collect laserscan:=/scan image:=/camera/color/image_raw _output_dir:=sample_dir"**_
 8. Follow the information in terminal. Press enter for every sample. If you have enough samples type "q" and enter.
 Person A moves to different positions with board in hand 
 Person B presses enter for every shot (25-30 shots recommended)
@@ -139,7 +139,7 @@ Official documentation here, but since I am a MATLAB noob myself, I decided to m
 12. Number of planes selected is printed on console. For the calibration error to converge the number should be **20**. If you are far off you should consider recording new samples with radlocc_collect.
 13. On GUI, press **"Calibrate"**. 
 14. On GUI, press **"Laser onto Image"** and inspect a few image numbers if they look plausible.
-15. Type_** save("LaserCalibResults.mat")**_. This saves all variables of the work space in one file.  Make sure to spell it out correctly because the string is hard-coded in radlocc_convert (step 4).
+15. Type _**save("LaserCalibResults.mat")**_ . This saves all variables of the work space in one file.  Make sure to spell it out correctly because the string is hard-coded in radlocc_convert (step 4).
 16. **Move** **"LaserCalibResults.mat"** to your ROS system.
 
 If something goes wrong in MATLAB and you need to redo it, always type "clear" first. This clears the MATLAB Workspace and can be helpful.
