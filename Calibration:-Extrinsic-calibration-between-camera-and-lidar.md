@@ -102,16 +102,16 @@ After you are finished transfer "sample_dir" to whatever system your MATLAB is o
 #### Process description
 Official documentation here, but since I am a MATLAB noob myself, I decided to make a step-by-step tutorial for dummies to save other people some time:
 
-1. Make sure you know a little bit about MATLAB or have somebody helping you that does. Trust me: otherwise it can be frustrating;)
-2. **Copy** the "sample_dir" into the RADOCC directory  (here called "RADOCC_dir")
-3. On matlab terminal, navigate to "sample_dir": _**"cd RADOCC_dir/sample_dir"**_
+1. Type _**clear**_ into the MATLAB console, to clear the workspace variables. This could prevent potential errors if you did an unsuccessful calibration attempt before.
+2. **Copy** the "sample_dir" into the RADOCC directory  (here called "RADOCCToolbox")
+3. On MATLAB terminal, navigate to "sample_dir": _**"cd RADOCCToolbox/sample_dir"**_
 4. Type _**"calib"**_ and enter. A GUI opens.
 5. On GUI, press **"Read images"** and follow instructions in terminal. If no images were found check if you're in "sample_dir" (Can use "pwd" to check)
 6. On GUI, press **"Extract Grid corners"** and follow instructions on console. It might happen that it fails to read some images. If you want to keep calibration error small, make sure that at least 20 images are detected correctly. (Remember that our calibration board has 108x108mm)
 7. On Gui, press **"Calibration"**. This saves calibration results in workspace
 8. (Optional) Press **"Show Extrinsics"** to check the plausibility of results
-9. Type _**save("Calib_Results.mat")**_. This saves all variables of the work space in one file. Make sure to spell it out correctly because the string is hard-coded in RADLOCC (step 3).
-10. **Move** file **"Calib_Results.mat"** to the RADLOCC directory (watchout: that's the other directory) (here called RADLOCC_dir)
+9. On GUI, press **save**. 
+10. **Move** the just created file **"Calib_Results.mat"** to the RADLOCC directory (watchout: that's the other directory) (here called RADLOCC_dir)
 
 If something goes wrong in MATLAB and you need to redo it, always type **"clear"** first. This clears the MATLAB Workspace variable and can be helpful.
 
@@ -124,23 +124,24 @@ patience;)
 #### Process description
 Official documentation here, but since I am a MATLAB noob myself, I decided to make a step-by-step tutorial for dummies to save other people some time:
 
-1. Make sure you know a little bit about MATLAB or have somebody helping you that does. Trust me: otherwise it can be frustrating;)
-2. **Copy** the "sample_dir" into the RADLOCC directory  (here called "RADLOCC_dir")
-3. Make sure you copied **"Calib_Results.mat"** into  "RADLOCC_dir" (see RADOCC tutorial)
-3. On Matlab folder browser, right-click "RADLOCC_dir" and **"Add to Path: Selected folders and subfolders"**
-4. On matlab terminal, navigate to "RADLOCC_dir": _**"cd RADLOCC_dir"**_
-5. Type **"RADLOCC"** and enter. A GUI opens.
-6. On GUI, press **"Read Data"** and follow instructions. If it says "File does not exist", make sure that you spelled it out correctly and the files are in the MATLAB path.
-7. On GUI, press **"Auto select"**. (Now it gets a little tricky. I will now describe how I personally reached good results. Can differ according to your recorded samples)
-8. Enter **default values** first
-9. When it says **"Please validate the selected board lines in the following scans"** change the number of the selection if necessary.
-10. Answer **"y"** to **"Would you like to manually select the failed scans?"** and choose select appropriate regions in opened window.
-11. Inspect the figure of the board positions. If they don't look plausible something went wrong.
-12. Number of planes selected is printed on console. For the calibration error to converge the number should be **20**. If you are far off you should consider recording new samples with radlocc_collect.
-13. On GUI, press **"Calibrate"**. 
-14. On GUI, press **"Laser onto Image"** and inspect a few image numbers if they look plausible.
-15. Type _**save("LaserCalibResults.mat")**_ . This saves all variables of the work space in one file.  Make sure to spell it out correctly because the string is hard-coded in radlocc_convert (step 4).
-16. **Move** **"LaserCalibResults.mat"** to your ROS system.
+1. **Copy** the "sample_dir" into the RADLOCC directory  (here called "RADLOCC")
+2. Make sure you copied **"Calib_Results.mat"** into  "RADLOCC" (see 2 RADOCC tutorial)
+3. Make sure that there are no other folders with recorded samples (e.g. folder that contain the image PNGs, "laser.txt" and "image_stamps.txt"). Delete them to prevent errors.
+4. Type _**clear**_ into the MATLAB console, to clear the workspace variables. This could prevent potential errors if you did an unsuccessful calibration attempt before.
+5. On MATLAB folder browser, right-click "RADLOCC" and **"Add to Path: Selected folders and subfolders"**
+6. On MATLAB terminal, navigate to "RADLOCC_dir": _**"cd RADLOCC_dir"**_
+7. Type **"RADLOCC"** and enter. A GUI opens.
+8. On GUI, press **"Read Data"** and follow instructions. If it says "File does not exist", make sure that you spelled it out correctly and the files are in the MATLAB path.
+9. On GUI, press **"Auto select"**. (Now it gets a little tricky. I will now describe how I personally reached good results. Can differ according to your recorded samples)
+10. Enter **default values** first
+11. When it says **"Please validate the selected board lines in the following scans"** change the number of the selection if necessary.
+12. Answer **"y"** to **"Would you like to manually select the failed scans?"** and choose select appropriate regions in opened window.
+13. Inspect the figure of the board positions. If they don't look plausible something went wrong.
+14. Number of planes selected is printed on console. For the calibration error to converge the number should be **20**. If you are far off you should consider recording new samples with radlocc_collect.
+15. On GUI, press **"Calibrate"**. 
+16. On GUI, press **"Laser onto Image"** and inspect a few image numbers if they look plausible.
+17. On GUI, press **save**.
+18. **Move** the just created file **"LaserCalibResults.mat"** to your ROS system.
 
 If something goes wrong in MATLAB and you need to redo it, always type "clear" first. This clears the MATLAB Workspace and can be helpful.
 
