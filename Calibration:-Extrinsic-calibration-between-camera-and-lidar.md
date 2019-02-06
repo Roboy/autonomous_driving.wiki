@@ -167,8 +167,16 @@ rpy: [ 2.45415, -1.23914, -0.95749]
 
 **Important:** The axes in ROS coordinate system are different for bodies and for optical systems (read [REP 103](http://www.ros.org/reps/rep-0103.html)):
 * x: (bodies: forward, optical: right)
-* y: (bodies: left, optical, down)
-* z: (bodies: up, optical, forward) 
+* y: (bodies: left, optical: down)
+* z: (bodies: up, optical: forward) 
+
+This means that in our calibration the lidar in relation to the camera (optical frame) is 2.65m in front of the camera, 1.69m below the camera and 0.6m to the right of the camera.
+
+Mapping of XYZ and RPY from optical to body frame:
+* x<sub>body</sub> = z<sub>opt</sub>
+* y<sub>body</sub> = -x<sub>opt</sub>
+* z<sub>body</sub> = -y<sub>opt</sub>
+
 
 ### 5 Publish tf messages
 Finally, to publish tf messages in ROS you can run the static_transform_publisher from the tf package. It has the following form:
