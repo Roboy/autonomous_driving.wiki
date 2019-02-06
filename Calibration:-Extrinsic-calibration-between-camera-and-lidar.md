@@ -164,6 +164,12 @@ xyz: [0.60065, 1.69362, 2.65144]
 
 rpy: [ 2.45415, -1.23914, -0.95749]
 
+
+**Important:** The axes in ROS coordinate system are different for bodies and for optical systems (read [REP 103](http://www.ros.org/reps/rep-0103.html)):
+* x: (bodies: forward, optical: right)
+* y: (bodies: left, optical, down)
+* z: (bodies: up, optical, forward) 
+
 ### 5 Publish tf messages
 Finally, to publish tf messages in ROS you can run the static_transform_publisher from the tf package. It has the following form:
 
