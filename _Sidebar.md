@@ -5,7 +5,7 @@
     * [2D Lidar](./Hardware%2A-Lidar)
     * [IMU](./Hardware%2A-IMU)
     * [Realsense](./Hardware%2A-Realsense-Camera)
-    * [Calibration](./Hardware%2A-Extrinsic-calibration-between-camera-and-lidar.md)
+    * [Calibration](./Hardware%2A-Calibration.md)
   * [Cartographer](./Cartographer)
     * [I: Prerequisits](./Cartographer%3A--I_Prerequisits)
     * [II: Recording Data](./Cartographer%3A-II_Recording_Data)
