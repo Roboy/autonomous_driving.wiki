@@ -1,6 +1,6 @@
 # I. Prerequisits & Hardware
 
-For details on the hardware used, see [hardware (insert link)](www.google.de) section.
+For details on the hardware used, see the [hardware](https://github.com/Roboy/autonomous_driving/wiki/Hardware) section.
 
 ## I.1. Lidar
 For [our lidar](https://github.com/Roboy/autonomous_driving/wiki/Hardware%3A-Lidar), the sick [script](https://github.com/Roboy/autonomous_driving_src/blob/master/roboy_ad/launch/sick_lms_155.launch) provides the launch files for getting data under factory settings. Note that you will need to set the correct IP in the script. 
