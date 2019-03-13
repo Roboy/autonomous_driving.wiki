@@ -18,3 +18,12 @@ accumulated in submaps. You don't want any broken ones. so a submap has to have 
 after you get decent submaps out of 
 
 ## III.3. Tuning global optimization
+
+## III.4. Save a map
+
+When being run with the `offline`-node set, Cartographer will save a `.pbstream`-file next to the loaded `.bag`-file upon finishing the optimization. 
+If cartographer is run in online mode, follow the instructions [here](https://github.com/Roboy/cartographer_ros/tree/roboy#saving) to save a `.pbstream`-file.
+
+When running pure localization as described in the next chapter, Cartographer will load a specified `.pbstream`-file as its map localization is being performed on. It will also publish that map on the `/map` topic. 
+
+If you prefere or need to convert a `.pbstream`-file into a `.yaml` and `.pgm` pair, i.e. for manually publishing through `map-server`, see [here](https://github.com/Roboy/cartographer_ros/tree/roboy#publishing). This comes in very handy when you need to [make certain adaptions to the map](https://github.com/Roboy/cartographer_ros/blob/roboy/README.rst#editing) such as additional obstacles which might be required i.e. by the global planner. 
