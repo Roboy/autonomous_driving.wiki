@@ -22,7 +22,7 @@ roscore
 
 2. Launch Sensor nodes
 ```
-`roslaunch roboy_ad sensors.launch
+roslaunch roboy_ad sensors.launch
 ```
 check if they are up and workin properly through rostopic echo
 
@@ -31,7 +31,7 @@ check if they are up and workin properly through rostopic echo
 docker start localization_mw
 ```
 
-4. 
+4. @melkonyan
 
 
 99. Set Nav Goal in RVIZ
