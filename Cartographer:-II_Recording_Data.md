@@ -2,6 +2,7 @@
 
 The easy answer:
 ```
+roslaunch roboy_ad sensors.launch
 rosbag record /scan /imu
 ```
 However, what could possibly go wrong?
