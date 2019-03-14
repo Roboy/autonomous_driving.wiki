@@ -13,6 +13,8 @@ It is written for:
 * in general tech savvy people
 * you, thinking about building a humanoid soft robot that autonomously drives a rickshaw to [serve ice cream in the future](https://roboy.org/#roadmap)
 
+to get a quick understanding about the project without the need for a deep-dive.
+
 The goal of this article is that the reader understands within 5-10 minutes what this project is about and comprehends what the components of the system are and what they do. It does not require previous knowledge about autonomous driving technology. Since the Roboy project is based on ROS it is helpful to have some experience if you want to deep dive into the features but not required to understand this article. If you want to learn about ROS the official documentation is a great place to start.
 
 
