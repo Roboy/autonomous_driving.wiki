@@ -1,23 +1,24 @@
 # III. Creating a map
 
-## III.1. Configuration
-define relations in your robot frame in urdf file
-base_link is origin of your robot. 
-IMU needs to sit in base_link.
+## III.1. Basic Cartographer Configuration
+First, you need to define the relations between your robot and your sensors in the according [`URDF` file](https://github.com/Roboy/cartographer_ros/blob/roboy/cartographer_ros/urdf/roboy.urdf). Note that the IMU must not have an offset towards the base_link frame, which is the origin of your robot. 
 
+## III.2. Tune Scan Matching
+This vastly depends on your robots local dynamics. Is it subject to non-holonomic constraints? Will it go very fast? Based on such considerations, you can set search windows to find scan correlations in as well as scan matching weights. Search windows are rather intuitive, considering the weights however, how easy do you want the scan matching to shift scans around? Remember: if you set a too high weight, your robot will be stuck in one place with the environment "passing by". But setting it too low the scan matcher will place scans just somewhere.
 
-## III.1. Tuning Pure Scan Matching
-If using IMU, set tracking frame IMU
+In the end, you will get the relative motion of between scans. This information is accumulated in so called `submaps` consisting of a certain number of scan messages. 
 
-estimate your robots dynamics. how much will it have rotated and moved between scans? 
-how easy do you want the scan matcher to shift scans around? remember: if you set a very high weight, your robot will be stuck in one place with the environment passing by. But setting it too low the scan matcher will places scans just somewhere.
+When tuning, it is vital that you avoid any broken submaps as cartographer will most likely not recover from it.  Each submap has to have clear indications on free and occupied space with shard obstacle borders. 
 
-accumulated in submaps. You don't want any broken ones. so a submap has to have clear borders and a meaningful obstacle places. 
+In our case, parameters are set in [rickshaw_local.lua](https://github.com/Roboy/cartographer_ros/blob/roboy/cartographer_ros/configuration_files/rickshaw_local.lua). In our case, the Rickshaw will not suddenly rotate or show a very dynamic acceleration behaviour. Search windows and weights have been tuned accordingly to that. 
+
+If using an IMU, set tracking frame to `imu`, otherwise, you can use `base_link`.
 
 ## III.2. Tuning Scan Matching with IMU
 after you get decent submaps out of 
 
 ## III.3. Tuning global optimization
+This depends on your environment
 
 ## III.4. Save a map
 
