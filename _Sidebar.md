@@ -6,7 +6,7 @@
     * [Realsense](./Hardware%3A-Realsense-Camera)
     * [Calibration](./Hardware%3A-Calibration)
   * [Cartographer](./Cartographer)
-    * [I: Prerequisits](./Cartographer%3A-I_Prerequisits)
+    * [I: Prerequisites](./Cartographer%3A-I_Prerequisites)
     * [II: Recording Data](./Cartographer%3A-II_Recording_Data)
     * [III: Mapping](./Cartographer%3A-III_Mapping)
     * [IV: Localization](./Cartographer%3A-IV_Localization)
