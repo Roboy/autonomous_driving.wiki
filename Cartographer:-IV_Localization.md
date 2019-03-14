@@ -16,4 +16,4 @@ Second, once localized on the map you do not want to drive "blindly" but check w
 
 Parameters for the [demo](https://github.com/Roboy/autonomous_driving/wiki/Examples) are set in the according [localization file](https://github.com/Roboy/cartographer_ros/blob/roboy/cartographer_ros/configuration_files/roboy_mw_localization.lua).
 
-Some tuning hints: The angular search window will allow rotations vs the original map, so you can keep that bit small. 
+More on pure localization can be found [here](https://github.com/Roboy/cartographer_ros/tree/roboy#pure-localization). A small tuning hint: The angular search window will allow rotations vs the original map, so you can keep that bit small. 
