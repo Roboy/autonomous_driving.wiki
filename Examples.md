@@ -59,7 +59,7 @@ rosrun rviz rviz -d path/to/catkin/workspace/src/roboy_navigation nav.rviz
 ## Troubleshooting
 I ran all the scripts, but the bike is not moving. What should I do? 
 
-* Check if the rickshaw is localized properly on the map. If not, try manualy moving the rickshaw 1-2 meters forwards and backwards
+* Check if the rickshaw is localized properly on the map. If not, try manually moving the rickshaw forward a few meters meters until it does.
 * Try setting navigation goal in RVIZ and check wheter a global plan to the goal is created (blue curve).
 * Check if navigation software is working by listening to `rostopic echo /cmd_vel`. 
 * Check that control commands for the hardware are being issued: `rostopic echo /roboy/control/GPIO` for rickshaw motor and `rostopic echo /roboy/middleware/MotorCommand` for the steering. 
