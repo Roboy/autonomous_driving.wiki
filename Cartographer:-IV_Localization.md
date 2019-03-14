@@ -3,10 +3,9 @@
 ![pure_localization.gif](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/cartographer/pure_localization.gif)
 
 ## IV.1 Map data
-hint: for demo, have beginning of map trajectory where the demo trajecotry will begin. eases pure localization
+It is required that you have a clear map of your environment in the `.pbstream` file format created as stated in the [mapping section](https://github.com/Roboy/autonomous_driving/wiki/Cartographer%3A-III_Mapping).
 
-Crucial to have a clear map.
-
+Hint: For quick localization when demoing, begin the trajectory you use for mapping in the same place your demo trajectory will begin. This eases convergence of pure localization. 
 
 ## IV.2 Tuning
 angular search window will allow rotations vs the original map, so you can keep that bit small
