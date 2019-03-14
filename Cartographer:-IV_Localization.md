@@ -1,5 +1,7 @@
 # IV. Localization
 
+![pure_localization.gif](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/cartographer/pure_localization.gif)
+
 ## IV.1 Map data
 hint: for demo, have beginning of map trajectory where the demo trajecotry will begin. eases pure localization
 
