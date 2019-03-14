@@ -1,1 +1,1 @@
-placeholder
+Please check the subpages for further information about hardware.
