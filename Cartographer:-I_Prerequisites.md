@@ -1,4 +1,4 @@
-# I. Prerequisits & Hardware
+# I. Prerequisites & Hardware
 
 For details on the hardware used, see the [hardware](https://github.com/Roboy/autonomous_driving/wiki/Hardware) section.
 
