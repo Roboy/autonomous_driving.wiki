@@ -7,6 +7,14 @@ Build the pure localization docker as stated [here](https://github.com/Roboy/aut
 
 Build the autonomous driving workspace as stated [here](https://github.com/Roboy/autonomous_driving_src/blob/master/README.md).
 
+### Hardware
+
+1. Connect to the FPGA that controls myo-muscles for steering
+
+2. Configure ROS to run with roscore on Leia
+
+3. Start roboy plexus
+
 ### Map
 Have a map of your environment in the `.pbstream` file format.
 
@@ -27,27 +35,25 @@ roslaunch roboy_ad sensors.launch
 ```
 check if they are up and working properly through `rostopic echo /scan`
 
-3. Launch Cartographer Pure Localization
+3. Launch Cartographer in Pure Localization Mode
 ```
 docker start localization_mw
 ```
 
-### Hardware
-
-4. Connect to the FPGA that controls myo-muscles for steering
-
-5. Configure ROS to run with roscore on Leia
-
-6. Start roboy plexus
-
 ### Navigation
-7. `roslaunch roboy_navigation driving.launch` to start hardware controllers
-8. `roslaunch roboy_navigation nav_lidar.launch` to start ROS navigation stack. 
-9. If you're running scripts on leia, start a separate rviz window on your machine 
-`rosrun rviz rviz -d path/to/catkin/workspace/src/roboy_navigation nav.rviz`
-
-
-99. Set Nav Goal in RVIZ
+4. Start hardware controllers
+```
+roslaunch roboy_navigation driving.launch
+``` 
+5. Start ROS navigation stack
+```
+roslaunch roboy_navigation nav_lidar.launch
+```
+6. If you're running scripts on leia, start a separate rviz window on your machine 
+```
+rosrun rviz rviz -d path/to/catkin/workspace/src/roboy_navigation nav.rviz
+```
+7. Set `2D Nav Goal` in RVIZ
 
 
 ## Troubleshooting
