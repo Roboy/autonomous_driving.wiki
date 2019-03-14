@@ -1,4 +1,4 @@
-![](https://cdn.sick.com/media/ZOOM/0/70/870/IM0025870.png | width=100)
+![Lidar](https://cdn.sick.com/media/ZOOM/0/70/870/IM0025870.png | width=100)
 
 
 The most important sensor for this project is the [SICK Scan LMS](https://www.sick.com/de/en/detection-and-ranging-solutions/2d-lidar-sensors/lms1xx/lms111-10100/p/p109842) (LMS151-10100 2-dimensional lidar.
