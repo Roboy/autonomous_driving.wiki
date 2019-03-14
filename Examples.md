@@ -55,6 +55,8 @@ rosrun rviz rviz -d path/to/catkin/workspace/src/roboy_navigation nav.rviz
 ```
 7. Set `2D Nav Goal` in RVIZ
 
+## What it should look like
+![Autonomous](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/autonomous_roboy.gif)
 
 ## Troubleshooting
 I ran all the scripts, but the bike is not moving. What should I do? 
