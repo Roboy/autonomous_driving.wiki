@@ -1,4 +1,4 @@
-# Welcome to the Autonomous Driving WIKI page!
+# Welcome to the Autonomous Driving Wiki page!
 This repository contains the code of Roboy's Autonomous Driving Team from winter term 2018/2019. The semester goal was to enable Roboy to autonomously drives a Rickshaw bike. For more information about the Roboy project visit https://roboy.org/
 
 # Architecture Overview
