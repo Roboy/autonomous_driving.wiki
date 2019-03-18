@@ -210,23 +210,7 @@ In doing this we do not add any new features to the project but we want to make 
 
 If you are not familiar with Docker that [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on ho to get the Docker containers in our project running we created a separate README in the 'dockers' [folder](https://github.com/Roboy/autonomous_driving/tree/master/dockers) of our repository.
 
+# The team 
+<img src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/team2.jpeg" width="700">
 
-
-
------------------------
-
-# WIP
-the rest of this article after this line is WIP and will be updated soon
-
-
-todo: continue transfer confluence article from confluence here
-
-test gifs:
-
-global planner:
-
-<img src= "https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/global_planner_4_3.gif" width="300">
-
-local planner: 
-
-<img src= "https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/local_planner_4_3.gif" width="300">
+[Lennart Haller](https://github.com/lennarthaller) (Tech Lead), [Jonas Kerber](https://github.com/jonas-kerber), [Alex Melkonyan](https://github.com/melkonyan), [Christoph Killing](https://github.com/christqoh)
