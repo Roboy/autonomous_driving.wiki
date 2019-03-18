@@ -23,7 +23,7 @@ The goal of this article is that the reader understands within 5-10 minutes what
 All of this work was done from October 2018 until March 2019 by students at Technical University of Munich as part of the [Roboy project](https://roboy.org/). Check out the "Team" paragraph at the bottom of the page and feel free to contact us. Please note that this article was also originally written for the internal documentation of Roboy in Confluence. We edited this article to put it here on the Github Wiki. While we try to make everything accessible that is required for the project you might come across a link to a very specific article that is not accessible for people outside of the Roboy Project. If you feel the need that this information is important for your understanding please contact us.
 
 # Our Vision
-As part of the Roboy project the team created a vision video at the beginning of the semester to outline the goal of the semester.
+As part of the Roboy project the team created a vision video at the beginning of the semester to outline the goal of the semester:
 
 [![Vision Video](http://img.youtube.com/vi/N-CuiXY5ZXo/0.jpg)](http://www.youtube.com/watch?v=N-CuiXY5ZXo "Vision Video")
 
@@ -56,11 +56,13 @@ What could be done for Autonomous Driving 2.0 next semester:
 * implement a multi dimensional occupancy grid map to signify preferred paths (prefer sidewalk over street) and adapt planner to this preference 
 
 ## Roboy Finals Video
-At the end of the semester a final video was shot showing the features of the autonomous Roboy Bike
+At the end of the semester a final video was shot showing the features of the autonomous Roboy Bike:
+
 [![Final Video](http://img.youtube.com/vi/KdW6pN4xFSY/0.jpg)](http://www.youtube.com/watch?v=KdW6pN4xFSY "Final Video")
 
 ## Demo Video
-Quick demonstration showing the autonomous movement of the bike upon setting a navigation goal in ROS.
+Quick demonstration showing the autonomous movement of the bike upon setting a navigation goal in ROS:
+
 [![Demo Video](http://img.youtube.com/vi/NFuIMAr0DO4/0.jpg)](http://www.youtube.com/watch?v=NFuIMAr0DO4 "Demo Video")
 
 
