@@ -66,6 +66,74 @@ Quick demonstration showing the autonomous movement of the bike upon setting a n
 [![Demo Video](http://img.youtube.com/vi/NFuIMAr0DO4/0.jpg)](http://www.youtube.com/watch?v=NFuIMAr0DO4 "Demo Video")
 
 
+
+
+# Hardware and Sensor Overview
+
+In order to understand the core of our work, i.e. the software, one needs to first get an understanding of the hardware, sensors and what data they provide. This section should give all the necessary information for that.
+
+## Lidar: Sick Scan LMS 1XX
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/sick_lidar.png" width="250">
+
+The most important sensor for this project is the [SICK Scan LMS](https://www.sick.com/de/en/detection-and-ranging-solutions/2d-lidar-sensors/lms1xx/lms111-10100/p/p109842) (LMS151-10100) 2-dimensional lidar. 
+
+The sensor gives us 2D laserscan information (LaserScan or PointCloud2 ROS messages) which allows us to detect moving or non-moving objects @ 25Hz or 50 Hz in an 270° angle with a maximum range of 50m. It is currently mounted in the front of the bike slightly above ground level. 
+
+We use it mainly for SLAM, i.e. the bike creates a 2D map of the environment where it is driving and it localises itself on that map (more info about that in section "Software"). Additionally, the ROS local planner can take the raw scanning data as an input for obstacle avoidance, i.e. deviating from the global path to navigate around an obstacle or pedestrian that is in the way. 
+
+For more information about the Lidar itself, see  [SICK's webpage](https://www.sick.com/us/en/detection-and-ranging-solutions/2d-lidar-sensors/lms1xx/lms151-10100/p/p141840). Details about SLAM and other software applications can be found in the following section "Software".
+
+
+
+## IMU: SBG Ellipse2-A
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/imu.png" width="250">
+
+To augment our Lidar recordings, we are also using a SBG Ellipse2-A Inertia Measurement Unit. 
+
+Ellipse2-A is a cost-effective high performance Attitude and Heading Reference System (AHRS). Factory calibrated from -40 to 85°C, this robust inertial motion sensor provides Roll, Pitch, Heading, and Heave data. The accuracies are 0.1° Roll and Pitch over 360° and 1° Heading (Internal Magnetometers).
+
+Due to the setting of our environment and robot, we encounter situations where the Lidar is oriented in a way which makes it more or less blind. This leads to the SLAM algorithm wandering off in some random direction. We use the IMU to add additional information about out robot's dynamics and improve our Mapping.
+
+For more information about the IMU itself, see [SBG System's website](https://www.sbg-systems.com/products/ellipse-2-series/). Details about SLAM and other software applications can be found in the following section "Software".
+
+
+
+## 3D Camera: Intel Realsense D435
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/realsense.png" width="250">
+
+The 3D/depth camera Intel Realsense D435 gives additional information about everything that is in front of the bike.
+
+It provides regular 2D RGB video information as well as a depth stream (think of a picture but instead of color values behind every pixel you get the distance in cm) enabled by sending out an IR pattern and receiving the reflection up to a range of 10m. Both of these streams can be combined to form a colored point cloud (XYZRGB).
+
+Based on this information you could detect and localise road information (curbs, lane markings, etc.) and pedestrians or cars. Because of the limited time this semester those projects could not be realised (see section "Future Development and Ideas"). However, the base was set in order to use this information and to overlay objects detected and localized by the 3D camera on top of the map created by lidar SLAM.
+
+Information of the extrinsic lidar-to-camera calibration can be found in the section "Software". Details about the Realsense can be found in a [separate](https://github.com/Roboy/autonomous_driving/wiki/Hardware%3A-Calibration) article in this wiki.
+
+
+
+## Steering angle sensor
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/angle_sensor.jpg" width="250">
+
+To measure the current steering angle a Hall-effect sensor is needed.
+
+For this, our cooperating Team Bike To Rickshaw installed a Hall-effect sensor on the bike. By measuring the magnetic field this sensor picks up the change in angle towards the neutral position. The angle is then published to the ROS network.
+
+In order to achieve accurate steering by implementing a steering controller (see Software Overview section) a steering angle sensor is needed to get the current angle. 
+
+
+## Myo-muscles for steering
+
+<img align="left" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/myo-muscle.png" width="250">
+
+
+To keep it very simple, the consist out of a winch motor that can pull a string. This mimics the way human muscles contract and by using two muscles working in opposite directions (antagonist muscles, compare biceps and triceps) back-and-forth movement is possible.
+
+By placing one Myo-muscles on each side the Roboy Bike can steer itself without the help of Roboy. Together with the angle sensor and the PID steering controller ghost mode steering (steering without the help of Roboy) can be achieved.
+
+
 -----------------------
 
 # WIP
