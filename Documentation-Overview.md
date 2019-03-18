@@ -22,6 +22,48 @@ The goal of this article is that the reader understands within 5-10 minutes what
 
 All of this work was done from October 2018 until March 2019 by students at Technical University of Munich as part of the [Roboy project](https://roboy.org/). Check out the "Team" paragraph at the bottom of the page and feel free to contact us. Please note that this article was also originally written for the internal documentation of Roboy in Confluence. We edited this article to put it here on the Github Wiki. While we try to make everything accessible that is required for the project you might come across a link to a very specific article that is not accessible for people outside of the Roboy Project. If you feel the need that this information is important for your understanding please contact us.
 
+# Our Vision
+As part of the Roboy project the team created a vision video at the beginning of the semester to outline the goal of the semester.
+
+[![Vision Video](http://img.youtube.com/vi/N-CuiXY5ZXo/0.jpg)](http://www.youtube.com/watch?v=N-CuiXY5ZXo "Vision Video")
+
+
+The vision of this project was simple: We want to enable Roboy to autonomously drive a passenger from the U-Bahn station Garching Forschungszentrum to the Roboy Lab. Teaching autonomous driving to Roboy also provides the base for next semester's goal where the Roboy Bike will be modified to an ice cream bike so Roboy can serve cold treats in summer
+
+Therefore we partnered with the Bike to Rickshaw team that is mainly responsible for building the Roboy Bike, attaching the required sensors and electronics and supported us with all the hardware problems. They also equipped the Roboy Bike with a "ghost mode" allowing the bike to operate without Roboy by steering with the same MyoMuscle units that are also in use by Roboy and accelerating with the motor that is built into the bike
+
+In parallel, the Driverless Driver team aims to provide Roboy with the means to pedal and steer the bike.
+
+As an extra feature, team Tele Rickshaw wants to enable Roboy and his Roboy Bike to be remote controlled in VR.
+
+# Semester Results
+What we achieved (or currently at least planned until the end of the hackathon):
+* mounted and integrated lidar
+* mounted and integrated 3D camera 
+* calibrated camera to lidar for extrinsic paramers
+* created a map and localized on the map with SLAM (by using and tuning Google Cartographer) 
+* wrote a custom global planner customized for rickshaw dynamics
+* used local planner to navigate around obstacles
+* tuned a PID controller to steer the bike
+* dockerized parts of the packages that are hard to build
+* demo in an indoor environent where the Roboy Bike autonomously moved to the navigation goal set in ROS
+
+What could be done for Autonomous Driving 2.0 next semester:
+* use 3D camera to detect road information (curbs, lines etc.), obstacles and pedestrians
+* upgrade from 2D to 3D lidar
+* 3D SLAM
+* 3D map
+* implement a multi dimensional occupancy grid map to signify preferred paths (prefer sidewalk over street) and adapt planner to this preference 
+
+## Roboy Finals Video
+At the end of the semester a final video was shot showing the features of the autonomous Roboy Bike
+[![Final Video](http://img.youtube.com/vi/KdW6pN4xFSY/0.jpg)](http://www.youtube.com/watch?v=KdW6pN4xFSY "Final Video")
+
+## Demo Video
+Quick demonstration showing the autonomous movement of the bike upon setting a navigation goal in ROS.
+[![Demo Video](http://img.youtube.com/vi/NFuIMAr0DO4/0.jpg)](http://www.youtube.com/watch?v=NFuIMAr0DO4 "Demo Video")
+
+
 -----------------------
 
 # WIP
