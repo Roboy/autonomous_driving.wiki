@@ -15,6 +15,8 @@ When tuning, it is vital that you avoid any broken submaps as cartographer will 
 In our case, parameters are set in [rickshaw_local.lua](https://github.com/Roboy/cartographer_ros/blob/roboy/cartographer_ros/configuration_files/rickshaw_local.lua). The Rickshaw will not suddenly rotate or show a very dynamic acceleration behaviour. Search windows and weights have been tuned accordingly to that. 
 
 ## III.3. Tuning Scan Matching with IMU
+Due to the setting of our environment and robot, we can encounter situations where the Lidar is oriented in a way which makes it more or less blind. This leads to the SLAM algorithm wandering off in some random direction. We use the IMU to add additional information about our robot's dynamics and improve our Mapping.
+
 After you tuned the scan matching to get decent submaps out of most situations, you can improve the results by [including data from an IMU](https://github.com/Roboy/cartographer_ros/blob/67c0b9c8d8315b6feeab01aa5731421cb2f5dfdd/cartographer_ros/configuration_files/roboy_mw.lua#L5-L13). 
 If using an IMU, set tracking frame to `imu`, otherwise, you can use `base_link`. Also, do not use `use_online_correlative_scan_matching` if you set `use_imu_data`. 
 
