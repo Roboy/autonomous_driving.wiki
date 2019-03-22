@@ -208,7 +208,7 @@ As we experienced a lot of problems building certain ROS nodes on different syst
 
 In doing this we do not add any new features to the project but we want to make the building process more convenient by removing time consuming dependency fixing. Also we configured the Docker containers in a way that ROS messages can be shared between the host and the Docker containers. We decided against dockerizing all the ROS nodes that directly interface with hardware since this could present problems and these nodes are not the ones that are difficult to build.
 
-If you are not familiar with Docker that [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on ho to get the Docker containers in our project running we created a separate README in the 'dockers' [folder](https://github.com/Roboy/autonomous_driving/tree/master/dockers) of our repository.
+If you are not familiar with Docker that [Docker docs](https://docs.docker.com/) are a great way to start. For instructions on how to get the Docker containers in our project running we created a separate README in the 'dockers' [folder](https://github.com/Roboy/autonomous_driving/tree/master/dockers) of our repository.
 
 # The team 
 <img src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/team2.jpeg" width="700">
