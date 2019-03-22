@@ -12,7 +12,7 @@ Above, our resulting architecture is shown. We will give more details in the acc
 # What we accomplished
 ![Autonomous](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/autonomous_roboy.gif)
 
-# Get an overview of the project in less than 5 minutes
+# Get an overview of the project in one article
 If you want to find out about the work that was done in this project without the need for a deep dive into the code, please feel free to read the [Documentation Overview](https://github.com/Roboy/autonomous_driving/wiki/Documentation-Overview) article.
 
 
