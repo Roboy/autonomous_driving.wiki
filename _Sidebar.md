@@ -10,6 +10,5 @@
     * [II: Recording Data](./Cartographer%3A-II_Recording_Data)
     * [III: Mapping](./Cartographer%3A-III_Mapping)
     * [IV: Localization](./Cartographer%3A-IV_Localization)
-  * [Global Planner](./Global_Planner)
-  * [Local Planner](./Local_Planner)
+  * [Path_Planning]
   * [Examples](./Examples)
