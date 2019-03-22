@@ -4,6 +4,8 @@
     * [2D Lidar](./Hardware%3A-Lidar)
     * [IMU](./Hardware%3A-IMU)
     * [Realsense](./Hardware%3A-Realsense-Camera)
+    * [Steering Angle Sensor](./Hardware%3A-Steering)
+    * [Myo Muscles](./Hardware%3A-MyoMuscles)
     * [Calibration](./Hardware%3A-Calibration)
   * [Cartographer](./Cartographer)
     * [I: Prerequisites](./Cartographer%3A-I_Prerequisites)
