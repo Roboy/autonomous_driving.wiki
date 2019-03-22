@@ -1,6 +1,9 @@
 # Welcome to the Autonomous Driving Wiki page!
 This repository contains the code of Roboy's Autonomous Driving Team from winter term 2018/2019. The semester goal was to enable Roboy to autonomously drives a Rickshaw bike. For more information about the Roboy project visit https://roboy.org/
 
+# Get an overview of the Project
+If you want to find out about the work that was done in this project without the need for a deep dive into the code, please feel free to read the [Project Overview](https://github.com/Roboy/autonomous_driving/wiki/Documentation-Overview) article.
+
 # Architecture
 ![Architecture](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/architecture.png)
 
@@ -11,9 +14,5 @@ Above, our resulting architecture is shown. We will give more details in the acc
 
 # What we accomplished
 ![Autonomous](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/autonomous_roboy.gif)
-
-# Get an overview of the project in one article
-If you want to find out about the work that was done in this project without the need for a deep dive into the code, please feel free to read the [Documentation Overview](https://github.com/Roboy/autonomous_driving/wiki/Documentation-Overview) article.
-
 
 [![Roboy Logo](https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/roboy-logo.png)](https://www.youtube.com/watch?v=KdW6pN4xFSY)
