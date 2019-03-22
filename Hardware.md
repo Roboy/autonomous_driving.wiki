@@ -1,1 +1,1 @@
-Please check the subpages for further information about hardware.
+In order to understand the core of our work, i.e. the software, one needs to first get an understanding of the hardware, sensors and what data they provide. The subpages should give all the necessary information for that.
