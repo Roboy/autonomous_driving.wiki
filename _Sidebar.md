@@ -1,5 +1,5 @@
   * [Home](./Home)
-  * [Documentation Overview](./Documentation-Overview)
+  * [Project Overview](./Documentation-Overview)
   * [Hardware](./Hardware)
     * [2D Lidar](./Hardware%3A-Lidar)
     * [IMU](./Hardware%3A-IMU)
