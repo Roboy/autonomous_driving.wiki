@@ -1,4 +1,4 @@
-## Lidar: Sick Scan LMS 1XX
+# Sick Scan LMS 1XX
 
 <img align="right" src="https://github.com/Roboy/autonomous_driving/blob/wiki-material/wiki-material/overview/sick_lidar.png" width="250">
 
