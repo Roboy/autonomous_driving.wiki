@@ -28,9 +28,9 @@ As part of the Roboy project the team created a vision video at the beginning of
 [![Vision Video](http://img.youtube.com/vi/N-CuiXY5ZXo/0.jpg)](http://www.youtube.com/watch?v=N-CuiXY5ZXo "Vision Video")
 
 
-The vision of this project was simple: We want to enable Roboy to autonomously drive a passenger from the U-Bahn station Garching Forschungszentrum to the Roboy Lab. Teaching autonomous driving to Roboy also provides the base for next semester's goal where the Roboy Bike will be modified to an ice cream bike so Roboy can serve cold treats in summer
+The vision of this project was simple: We want to enable Roboy to autonomously drive a passenger from the U-Bahn station Garching Forschungszentrum to the Roboy Lab. Teaching autonomous driving to Roboy also provides the base for next semester's goal where the Roboy Bike will be modified to an ice cream bike so Roboy can serve cold treats in summer.
 
-Therefore we partnered with the Bike to Rickshaw team that is mainly responsible for building the Roboy Bike, attaching the required sensors and electronics and supported us with all the hardware problems. They also equipped the Roboy Bike with a "ghost mode" allowing the bike to operate without Roboy by steering with the same MyoMuscle units that are also in use by Roboy and accelerating with the motor that is built into the bike
+Therefore we partnered with the Bike to Rickshaw team that is mainly responsible for building the Roboy Bike, attaching the required sensors and electronics and supported us with all the hardware problems. They also equipped the Roboy Bike with a "ghost mode" allowing the bike to operate without Roboy by steering with the same MyoMuscle units that are also in use by Roboy and accelerating with the motor that is built into the bike.
 
 In parallel, the Driverless Driver team aims to provide Roboy with the means to pedal and steer the bike.
 
@@ -78,7 +78,7 @@ In order to understand the core of our work, i.e. the software, one needs to fir
 
 The most important sensor for this project is the [SICK Scan LMS](https://www.sick.com/de/en/detection-and-ranging-solutions/2d-lidar-sensors/lms1xx/lms111-10100/p/p109842) (LMS151-10100) 2-dimensional lidar. 
 
-The sensor gives us 2D laserscan information (LaserScan or PointCloud2 ROS messages) which allows us to detect moving or non-moving objects @ 25Hz or 50 Hz in an 270° angle with a maximum range of 50m. It is currently mounted in the front of the bike slightly above ground level. 
+The sensor gives us 2D laserscan information (LaserScan or PointCloud2 ROS messages) which allows us to detect moving or non-moving objects @ 25 Hz or 50 Hz in an 270° angle with a maximum range of 50 m. It is currently mounted in the front of the bike slightly above ground level. 
 
 We use it mainly for SLAM, i.e. the bike creates a 2D map of the environment where it is driving and it localises itself on that map (more info about that in section "Software"). Additionally, the ROS local planner can take the raw scanning data as an input for obstacle avoidance, i.e. deviating from the global path to navigate around an obstacle or pedestrian that is in the way. 
 
@@ -93,7 +93,7 @@ To augment our Lidar recordings, we are also using a SBG Ellipse2-A Inertia Mea
 
 Ellipse2-A is a cost-effective high performance Attitude and Heading Reference System (AHRS). Factory calibrated from -40 to 85°C, this robust inertial motion sensor provides Roll, Pitch, Heading, and Heave data. The accuracies are 0.1° Roll and Pitch over 360° and 1° Heading (Internal Magnetometers).
 
-Due to the setting of our environment and robot, we encounter situations where the Lidar is oriented in a way which makes it more or less blind. This leads to the SLAM algorithm wandering off in some random direction. We use the IMU to add additional information about out robot's dynamics and improve our Mapping.
+Due to the setting of our environment and robot, we encounter situations where the Lidar is oriented in a way which makes it more or less blind. This leads to the SLAM algorithm wandering off in some random direction. We use the IMU to add additional information about our robot's dynamics and improve our Mapping.
 
 For more information about the IMU itself, see [SBG System's website](https://www.sbg-systems.com/products/ellipse-2-series/). Details about SLAM and other software applications can be found in the following section "Software".
 
@@ -105,7 +105,7 @@ For more information about the IMU itself, see [SBG System's website](https://ww
 
 The 3D/depth camera Intel Realsense D435 gives additional information about everything that is in front of the bike.
 
-It provides regular 2D RGB video information as well as a depth stream (think of a picture but instead of color values behind every pixel you get the distance in cm) enabled by sending out an IR pattern and receiving the reflection up to a range of 10m. Both of these streams can be combined to form a colored point cloud (XYZRGB).
+It provides regular 2D RGB video information as well as a depth stream (think of a picture but instead of color values behind every pixel you get the distance in cm) enabled by sending out an IR pattern and receiving the reflection up to a range of 10 m. Both of these streams can be combined to form a colored point cloud (XYZRGB).
 
 Based on this information you could detect and localise road information (curbs, lane markings, etc.) and pedestrians or cars. Because of the limited time this semester those projects could not be realised (see section "Future Development and Ideas"). However, the base was set in order to use this information and to overlay objects detected and localized by the 3D camera on top of the map created by lidar SLAM.
 
@@ -194,7 +194,7 @@ To jointly use information gained from the lidar and camera the extrinsic parame
 
 In the future, we want to detect more information in our environment like static road information (detect and localize curbs, lane marking, street signs) or dynamically moving objects (cars, pedestrians). We plan to detect these objects with Intel Realsense camera but in order to use them alongside with the map information (for path planning etc.) we need to bring them to the same coordinate system. The process of extrinsic calibration allows us to find out the relative position and translation by recording several samples of a checkered calibration board. To the current state no object detection features where developed or integrated in this project but the foundation was built for next semester.
 
-ince the calibration procedure is a delicate process where small errors are crucial we create a [step-by-step tutorial](https://github.com/Roboy/autonomous_driving/wiki/Hardware%3A-Calibration) in this wiki that explains the correct usage of the MATLAB tools for calibration and the sample recording. Please find all the details in this tutorial.
+Since the calibration procedure is a delicate process where small errors are crucial we create a [step-by-step tutorial](https://github.com/Roboy/autonomous_driving/wiki/Hardware%3A-Calibration) in this wiki that explains the correct usage of the MATLAB tools for calibration and the sample recording. Please find all the details in this tutorial.
 
 
 
